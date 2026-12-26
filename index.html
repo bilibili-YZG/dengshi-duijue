@@ -760,7 +760,7 @@ function hud(){
   g.restore();
   {const x=r?VW-226:106;g.fillStyle='#000a';g.fillRect(x,104,120,7);g.fillStyle=f.guard<35?'#ff5a5a':'#6ff0ff';g.fillRect(x,104,1.2*Math.max(0,f.guard),7);text('防',r?x+132:x-12,108,13,'#bfefff')}
    text(f.c.name+(r?(mode==='cpu'?' 电脑':' 玩家二'):(mode==='cpu'?' 你':' 玩家一')),r?VW-106:106,90,22,'#fff1d0',r?'right':'left');
-  for(let i=0;i<3;i++){const dx=92+bw-16-(2-i)*42,px=r?VW-dx:dx,out=i<F[1-f.p].wins,now=i===f.k,c=CHARS[f.team[i]];if(now&&!out)glow(px,92,34,'#ffb23f',.95);shape(out?'#241636':now?'#ffc44f':c.color,[px,73,px+18,92,px,111,px-18,92],g,out?'#ffdc8a55':'#fff3c4');text(c.name[0],px,93,19,out?'#9a8bab':'#1c0f2e')}});
+  for(let i=0;i<3;i++){const dx=92+bw-16-(2-i)*42,px=r?VW-dx:dx,out=i<F[1-f.p].wins,now=i===f.k&&!out,c=CHARS[f.team[i]],s=now?20:15;if(now)glow(px,92,36,'#ffb23f',.95);shape(out?'#241636':now?'#ffc44f':c.color,[px,92-s,px+s,92,px,92+s,px-s,92],g,out?'#ffdc8a55':now?'#ffffff':'#ffffff88');g.font=`700 ${now?20:16}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=2;g.strokeStyle='rgba(20,8,31,.85)';if(!now)g.strokeText(c.name[0],px,93);g.fillStyle=out?'#c9b8dd':now?'#1c0f2e':'#ffffff';g.fillText(c.name[0],px,93)}});
  const m=VW/2;shape('#ffdc8a',[m,4,m+44,34,m+32,70,m-32,70,m-44,34]);shape('#1c0f2e',[m,10,m+38,36,m+28,65,m-28,65,m-38,36]);
  text(String(Math.ceil(Math.max(0,timer)/60)),m,41,40,timer<600?'#ff6a6a':'#fff1d0')}
 
